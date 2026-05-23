@@ -61,7 +61,7 @@ generateBtn.addEventListener('click', async () => {
 
 // Gemini APIとの通信
 async function callGeminiAPI(prompt, key) {
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=' + key;
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key;
   try {
     const res = await fetch(url, {
       method: 'POST',
