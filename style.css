@@ -1,0 +1,173 @@
+/* ベースのスタイルリセットと基本設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  background-color: #f7f3f0; /* コーヒーに合う温かみのある背景色 */
+  color: #3e2723; /* 深いブラウンのテキスト */
+  line-height: 1.6;
+}
+
+/* アプリ全体のコンテナ（PCで見てもスマホ幅になるように制限） */
+.app-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* ヘッダー */
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: #4e342e;
+  letter-spacing: 1px;
+}
+
+/* カード型の共通デザイン */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #efebe9;
+  padding-bottom: 8px;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #5d4037;
+}
+
+/* 注釈テキスト */
+.note {
+  font-size: 0.85rem;
+  color: #8d6e63;
+  margin-bottom: 12px;
+}
+
+/* 入力フォーム周り */
+.input-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d7ccc8;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: #fafafa;
+}
+
+input[type="password"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #8d6e63;
+  background-color: #ffffff;
+}
+
+/* ボタンのデザイン */
+button {
+  width: 100%;
+  padding: 14px;
+  background-color: #6d4c41;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:active {
+  background-color: #5d4037;
+}
+
+.secondary-btn {
+  background-color: #a1887f;
+  margin-top: 20px;
+}
+
+.secondary-btn:active {
+  background-color: #8d6e63;
+}
+
+/* 結果表示のグリッド（パラメーターのタイル表示） */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2列に並べる */
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.recipe-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  border-left: 4px solid #8d6e63; /* アクセントカラー */
+}
+
+.recipe-card h4 {
+  font-size: 0.9rem;
+  color: #795548;
+  margin-bottom: 6px;
+}
+
+.recipe-card p {
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+/* ローディング画面 */
+#loading {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 16px;
+  border: 4px solid #efebe9;
+  border-top: 4px solid #6d4c41;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* AIの分析結果とワンポイント */
+.target-analysis p,
+.barista-comment p {
+  font-size: 0.95rem;
+}

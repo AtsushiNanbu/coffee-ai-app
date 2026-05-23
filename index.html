@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホアプリのように表示するためのViewport設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Coffee AI Brew</title>
+  
+  <!-- PWA用のマニフェスト読み込み -->
+  <link rel="manifest" href="manifest.json">
+  <!-- デザイン用CSSの読み込み -->
+  <link rel="stylesheet" href="style.css">
+  <!-- スマホ上部のステータスバーの色を設定 -->
+  <meta name="theme-color" content="#3e2723">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Coffee AI Brew</h1>
+    </header>
+
+    <!-- 1. APIキー設定エリア（初回のみ表示される仕組みにします） -->
+    <section id="api-key-section" class="card">
+      <h2>⚙️ 初期設定 (Gemini API)</h2>
+      <p class="note">※キーはスマホ本体(ローカル)にのみ暗号化されず保存されます。他者には見えません。</p>
+      <input type="password" id="api-key-input" placeholder="AIzaSy...から始まるキーを入力">
+      <button id="save-key-btn">保存して始める</button>
+    </section>
+
+    <!-- 2. 入力エリア -->
+    <section id="input-section" class="card" style="display: none;">
+      <div class="input-group">
+        <label for="taste-input">☕ 出したい味（目標）</label>
+        <textarea id="taste-input" rows="3" placeholder="例：ローソンの高級食パンに合う、苦すぎないけど目が覚めるような味"></textarea>
+      </div>
+      <div class="input-group">
+        <label for="conditions-input">🔒 固定条件（器具や豆など）</label>
+        <textarea id="conditions-input" rows="2" placeholder="例：ハリオV60、エチオピア浅煎り 15g、水道水"></textarea>
+      </div>
+      <button id="generate-btn">最適なレシピを生成</button>
+    </section>
+
+    <!-- 3. ローディング表示 -->
+    <div id="loading" style="display: none;">
+      <div class="spinner"></div>
+      <p>AIが科学的パラメーターを計算中...</p>
+    </div>
+
+    <!-- 4. 結果表示エリア（AIからの返答を流し込む場所） -->
+    <section id="result-section" style="display: none;">
+      <div class="card target-analysis">
+        <h3>🔬 抽出方針（AIの解釈）</h3>
+        <p id="res-analysis"></p>
+      </div>
+      
+      <!-- パラメーターをグリッド（タイル状）で表示 -->
+      <div class="recipe-grid">
+        <div class="recipe-card">
+          <h4>挽き目</h4>
+          <p id="res-grind"></p>
+        </div>
+        <div class="recipe-card">
+          <h4>お湯の温度</h4>
+          <p id="res-temp"></p>
+        </div>
+        <div class="recipe-card">
+          <h4>レシオ（粉とお湯）</h4>
+          <p id="res-ratio"></p>
+        </div>
+        <div class="recipe-card">
+          <h4>時間と注水回数</h4>
+          <p id="res-time"></p>
+        </div>
+        <div class="recipe-card">
+          <h4>攪拌（混ぜ方）</h4>
+          <p id="res-agitation"></p>
+        </div>
+        <div class="recipe-card">
+          <h4>推奨する水質</h4>
+          <p id="res-water"></p>
+        </div>
+      </div>
+
+      <div class="card barista-comment">
+        <h3>💡 バリスタのワンポイント</h3>
+        <p id="res-comment"></p>
+      </div>
+      
+      <button id="reset-btn" class="secondary-btn">別の条件で試す</button>
+    </section>
+  </div>
+
+  <!-- JavaScriptの読み込み -->
+  <script src="app.js"></script>
+  
+  <!-- Service Workerの登録用スクリプト（PWAの要） -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('ServiceWorker 登録成功', reg.scope))
+          .catch(err => console.log('ServiceWorker 登録失敗', err));
+      });
+    }
+  </script>
+</body>
+</html>
